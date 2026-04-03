@@ -1,0 +1,22 @@
+import pandas as pd
+
+# Load data
+df = pd.read_excel("raw_data.xlsx")
+
+# Standardize column names
+df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
+
+# Handle missing values
+df = df.dropna(subset=["email"])  # remove rows missing key info
+df["age"] = df["age"].fillna(df["age"].median())
+
+# Remove duplicates
+df = df.drop_duplicates()
+
+# Convert data types
+df["date"] = pd.to_datetime(df["date"], errors="coerce")
+
+# Save cleaned file
+df.to_excel("cleaned_data.xlsx", index=False)
+
+print("Data cleaned successfully.")
